@@ -56,5 +56,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/cicd-practice:latest
-            ghcr.io/${{ github.repository_owner }}/cicd-practice:${{ github.sha }}
+            ghcr.io/sunita255/cicd-practice:latest
+            ghcr.io/sunita255/cicd-practice:${{ github.sha }}
