@@ -58,3 +58,13 @@ jobs:
           tags: |
             ghcr.io/sunita255/cicd-practice:latest
             ghcr.io/sunita255/cicd-practice:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Deploy Hook
+        run: |
+          curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
